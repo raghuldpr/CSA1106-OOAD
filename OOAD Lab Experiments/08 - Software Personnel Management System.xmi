@@ -1,0 +1,737 @@
+<?xml version='1.0' encoding='utf-8'?>
+<xmi:XMI xmlns:uml="http://schema.omg.org/spec/UML/2.1" xmlns:xmi="http://schema.omg.org/spec/XMI/2.1" xmi:version="2.1">
+  <xmi:Documentation exporter="umbrello uml modeller 26.08.3" exporterVersion="2.0.4" />
+  <uml:Model name="Software Personnel Management System" xmi:id="m1">
+    <packagedElement xmi:type="uml:Stereotype" xmi:id="folder" name="folder" />
+    <packagedElement xmi:type="uml:Stereotype" xmi:id="dataType" name="dataType" />
+    <packagedElement xmi:type="uml:Stereotype" xmi:id="st_include" name="include" />
+    <packagedElement xmi:type="uml:Stereotype" xmi:id="st_extend" name="extend" />
+    <packagedElement xmi:type="uml:Model" xmi:id="Logical_View" name="Logical View" stereotype="folder">
+      <uml:Package name="Datatypes" xmi:id="Datatypes" stereotype="folder">
+        <packagedElement xmi:type="uml:DataType" xmi:id="u0800001" name="String" stereotype="dataType" />
+        <packagedElement xmi:type="uml:DataType" xmi:id="u0800002" name="Integer" stereotype="dataType" />
+        <packagedElement xmi:type="uml:DataType" xmi:id="u0800003" name="Boolean" stereotype="dataType" />
+        <packagedElement xmi:type="uml:DataType" xmi:id="u0800004" name="Decimal" stereotype="dataType" />
+      </uml:Package>
+      <packagedElement xmi:type="uml:Package" xmi:id="u0800082" name="Personnel UI" />
+      <packagedElement xmi:type="uml:Package" xmi:id="u0800083" name="Employee and Payroll">
+        <packagedElement xmi:type="uml:Class" xmi:id="u0800085" name="Employee">
+          <ownedAttribute xmi:type="uml:Property" xmi:id="u0800086" name="employeeNo" type="u0800002" visibility="private" />
+          <ownedAttribute xmi:type="uml:Property" xmi:id="u0800087" name="name" type="u0800001" visibility="private" />
+          <ownedAttribute xmi:type="uml:Property" xmi:id="u0800088" name="qualification" type="u0800001" visibility="private" />
+          <ownedOperation xmi:type="uml:Operation" xmi:id="u0800089" name="updateProfile" visibility="public" />
+          <ownedOperation xmi:type="uml:Operation" xmi:id="u0800090" name="submitLeave" visibility="public" />
+          <ownedOperation xmi:type="uml:Operation" xmi:id="u0800091" name="viewPayslip" visibility="public" />
+        </packagedElement>
+        <packagedElement xmi:type="uml:Class" xmi:id="u0800092" name="PayrollRun">
+          <ownedAttribute xmi:type="uml:Property" xmi:id="u0800093" name="runId" type="u0800002" visibility="private" />
+          <ownedAttribute xmi:type="uml:Property" xmi:id="u0800094" name="payPeriod" type="u0800001" visibility="private" />
+          <ownedAttribute xmi:type="uml:Property" xmi:id="u0800095" name="status" type="u0800001" visibility="private" />
+          <ownedOperation xmi:type="uml:Operation" xmi:id="u0800096" name="calculatePayroll" visibility="public" />
+          <ownedOperation xmi:type="uml:Operation" xmi:id="u0800097" name="approveRun" visibility="public" />
+          <ownedOperation xmi:type="uml:Operation" xmi:id="u0800098" name="publishPayslips" visibility="public" />
+        </packagedElement>
+        <packagedElement xmi:type="uml:Class" xmi:id="u0800099" name="AttendanceRecord">
+          <ownedAttribute xmi:type="uml:Property" xmi:id="u0800100" name="period" type="u0800001" visibility="private" />
+          <ownedAttribute xmi:type="uml:Property" xmi:id="u0800101" name="workingDays" type="u0800002" visibility="private" />
+          <ownedAttribute xmi:type="uml:Property" xmi:id="u0800102" name="unpaidLeaveDays" type="u0800002" visibility="private" />
+          <ownedOperation xmi:type="uml:Operation" xmi:id="u0800103" name="verifyAttendance" visibility="public" />
+          <ownedOperation xmi:type="uml:Operation" xmi:id="u0800104" name="lossOfPay" visibility="public" />
+          <ownedOperation xmi:type="uml:Operation" xmi:id="u0800105" name="recordLeave" visibility="public" />
+        </packagedElement>
+        <packagedElement xmi:type="uml:Class" xmi:id="u0800106" name="Payslip">
+          <ownedAttribute xmi:type="uml:Property" xmi:id="u0800107" name="slipId" type="u0800002" visibility="private" />
+          <ownedAttribute xmi:type="uml:Property" xmi:id="u0800108" name="tax" type="u0800004" visibility="private" />
+          <ownedAttribute xmi:type="uml:Property" xmi:id="u0800109" name="netSalary" type="u0800004" visibility="private" />
+          <ownedOperation xmi:type="uml:Operation" xmi:id="u0800110" name="calculateNet" visibility="public" />
+          <ownedOperation xmi:type="uml:Operation" xmi:id="u0800111" name="display" visibility="public" />
+        </packagedElement>
+        <packagedElement xmi:type="uml:Class" xmi:id="u0800112" name="PayrollPolicy">
+          <ownedAttribute xmi:type="uml:Property" xmi:id="u0800113" name="policyCode" type="u0800001" visibility="private" />
+          <ownedAttribute xmi:type="uml:Property" xmi:id="u0800114" name="taxRate" type="u0800004" visibility="private" />
+          <ownedAttribute xmi:type="uml:Property" xmi:id="u0800115" name="loanInterestRate" type="u0800004" visibility="private" />
+          <ownedOperation xmi:type="uml:Operation" xmi:id="u0800116" name="calculateTax" visibility="public" />
+          <ownedOperation xmi:type="uml:Operation" xmi:id="u0800117" name="calculateInterest" visibility="public" />
+          <ownedOperation xmi:type="uml:Operation" xmi:id="u0800118" name="applyDeductions" visibility="public" />
+        </packagedElement>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Package" xmi:id="u0800084" name="Attendance and Records">
+        <packagedElement xmi:type="uml:Class" xmi:id="u0800119" name="PersonnelStore">
+          <ownedAttribute xmi:type="uml:Property" xmi:id="u0800120" name="storeId" type="u0800002" visibility="private" />
+          <ownedAttribute xmi:type="uml:Property" xmi:id="u0800121" name="departmentCode" type="u0800001" visibility="private" />
+          <ownedOperation xmi:type="uml:Operation" xmi:id="u0800122" name="savePayroll" visibility="public" />
+          <ownedOperation xmi:type="uml:Operation" xmi:id="u0800123" name="findEmployee" visibility="public" />
+        </packagedElement>
+      </packagedElement>
+      <xmi:Extension extender="umbrello">
+        <diagrams resolution="96">
+          <diagram xmi.id="u0800124" name="02 - Class Diagram" type="1" isopen="0" zoom="100" documentation="Domain classes and their relationships." showattribassocs="0" canvaswidth="1050" canvasheight="520" backgroundcolor="#ffffff" usebackgroundcolor="1" textcolor="#191212" linecolor="#990033" linewidth="1" fillcolor="#ffffcc" usefillcolor="1" font="Liberation Serif,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" showgrid="0" snapgrid="0" snapcsgrid="0" snapx="25" snapy="25" showatts="1" showattsig="1" showops="1" showopsig="1" showscope="1" showpackage="0" showstereotype="1" autoincrementsequence="0">
+            <widgets>
+              <classwidget xmi.id="u0800085" localid="u0800125" x="45" y="65" width="205" height="138" isinstance="0" showstereotype="1" textcolor="#191212" linecolor="#990033" linewidth="1" usefillcolor="1" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffcc" font="Liberation Serif,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="0" showoperations="1" showpubliconly="0" showopsigs="601" showpackage="0" showscope="1" showattributes="1" showattsigs="601" showdocumentation="0" />
+              <classwidget xmi.id="u0800092" localid="u0800126" x="410" y="65" width="205" height="138" isinstance="0" showstereotype="1" textcolor="#191212" linecolor="#990033" linewidth="1" usefillcolor="1" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffcc" font="Liberation Serif,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="0" showoperations="1" showpubliconly="0" showopsigs="601" showpackage="0" showscope="1" showattributes="1" showattsigs="601" showdocumentation="0" />
+              <classwidget xmi.id="u0800099" localid="u0800127" x="775" y="65" width="205" height="138" isinstance="0" showstereotype="1" textcolor="#191212" linecolor="#990033" linewidth="1" usefillcolor="1" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffcc" font="Liberation Serif,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="0" showoperations="1" showpubliconly="0" showopsigs="601" showpackage="0" showscope="1" showattributes="1" showattsigs="601" showdocumentation="0" />
+              <classwidget xmi.id="u0800106" localid="u0800128" x="410" y="335" width="205" height="138" isinstance="0" showstereotype="1" textcolor="#191212" linecolor="#990033" linewidth="1" usefillcolor="1" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffcc" font="Liberation Serif,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="0" showoperations="1" showpubliconly="0" showopsigs="601" showpackage="0" showscope="1" showattributes="1" showattsigs="601" showdocumentation="0" />
+              <classwidget xmi.id="u0800112" localid="u0800129" x="45" y="335" width="205" height="138" isinstance="0" showstereotype="1" textcolor="#191212" linecolor="#990033" linewidth="1" usefillcolor="1" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffcc" font="Liberation Serif,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="0" showoperations="1" showpubliconly="0" showopsigs="601" showpackage="0" showscope="1" showattributes="1" showattsigs="601" showdocumentation="0" />
+              <classwidget xmi.id="u0800119" localid="u0800130" x="775" y="335" width="205" height="138" isinstance="0" showstereotype="1" textcolor="#191212" linecolor="#990033" linewidth="1" usefillcolor="1" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffcc" font="Liberation Serif,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="0" showoperations="1" showpubliconly="0" showopsigs="601" showpackage="0" showscope="1" showattributes="1" showattsigs="601" showdocumentation="0" />
+            </widgets>
+            <messages />
+            <associations>
+              <assocwidget xmi.id="u0800131" localid="u0800134" type="503" seqnum="" widgetaid="u0800085" widgetbid="u0800092" indexa="0" indexb="0" totalcounta="0" totalcountb="0" linecolor="#990033" linewidth="1" textcolor="#191212" usefillcolor="0" font="Liberation Serif,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1">
+                <floatingtext xmi.id="u0800135" localid="u0800136" x="258" y="113" width="16" height="19" isinstance="0" showstereotype="1" textcolor="#191212" linecolor="#990033" linewidth="1" usefillcolor="0" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffcc" font="Liberation Serif,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" role="701" text="1" pretext="" posttext="" />
+                <floatingtext xmi.id="u0800137" localid="u0800138" x="371" y="113" width="32" height="19" isinstance="0" showstereotype="1" textcolor="#191212" linecolor="#990033" linewidth="1" usefillcolor="0" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffcc" font="Liberation Serif,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" role="702" text="0..*" pretext="" posttext="" />
+                <linepath layout="Direct">
+                  <startpoint startx="250.0" starty="134.0" />
+                  <endpoint endx="410.0" endy="134.0" />
+                </linepath>
+              </assocwidget>
+              <assocwidget xmi.id="u0800139" localid="u0800142" type="503" seqnum="" widgetaid="u0800092" widgetbid="u0800099" indexa="0" indexb="0" totalcounta="0" totalcountb="0" linecolor="#990033" linewidth="1" textcolor="#191212" usefillcolor="0" font="Liberation Serif,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1">
+                <floatingtext xmi.id="u0800143" localid="u0800144" x="623" y="113" width="32" height="19" isinstance="0" showstereotype="1" textcolor="#191212" linecolor="#990033" linewidth="1" usefillcolor="0" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffcc" font="Liberation Serif,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" role="701" text="0..*" pretext="" posttext="" />
+                <floatingtext xmi.id="u0800145" localid="u0800146" x="760" y="113" width="16" height="19" isinstance="0" showstereotype="1" textcolor="#191212" linecolor="#990033" linewidth="1" usefillcolor="0" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffcc" font="Liberation Serif,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" role="702" text="1" pretext="" posttext="" />
+                <linepath layout="Direct">
+                  <startpoint startx="615.0" starty="134.0" />
+                  <endpoint endx="775.0" endy="134.0" />
+                </linepath>
+              </assocwidget>
+              <assocwidget xmi.id="u0800147" localid="u0800150" type="510" seqnum="" widgetaid="u0800092" widgetbid="u0800106" indexa="0" indexb="0" totalcounta="0" totalcountb="0" linecolor="#990033" linewidth="1" textcolor="#191212" usefillcolor="0" font="Liberation Serif,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1">
+                <floatingtext xmi.id="u0800151" localid="u0800152" x="522" y="208" width="16" height="19" isinstance="0" showstereotype="1" textcolor="#191212" linecolor="#990033" linewidth="1" usefillcolor="0" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffcc" font="Liberation Serif,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" role="701" text="1" pretext="" posttext="" />
+                <floatingtext xmi.id="u0800153" localid="u0800154" x="522" y="313" width="32" height="19" isinstance="0" showstereotype="1" textcolor="#191212" linecolor="#990033" linewidth="1" usefillcolor="0" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffcc" font="Liberation Serif,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" role="702" text="0..1" pretext="" posttext="" />
+                <linepath layout="Direct">
+                  <startpoint startx="512.5" starty="203.0" />
+                  <endpoint endx="512.5" endy="335.0" />
+                </linepath>
+              </assocwidget>
+              <assocwidget xmi.id="u0800155" localid="u0800158" type="503" seqnum="" widgetaid="u0800092" widgetbid="u0800112" indexa="0" indexb="0" totalcounta="0" totalcountb="0" linecolor="#990033" linewidth="1" textcolor="#191212" usefillcolor="0" font="Liberation Serif,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1">
+                <floatingtext xmi.id="u0800159" localid="u0800160" x="384" y="178" width="32" height="19" isinstance="0" showstereotype="1" textcolor="#191212" linecolor="#990033" linewidth="1" usefillcolor="0" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffcc" font="Liberation Serif,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" role="701" text="0..*" pretext="" posttext="" />
+                <floatingtext xmi.id="u0800161" localid="u0800162" x="259" y="382" width="16" height="19" isinstance="0" showstereotype="1" textcolor="#191212" linecolor="#990033" linewidth="1" usefillcolor="0" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffcc" font="Liberation Serif,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" role="702" text="1" pretext="" posttext="" />
+                <linepath layout="Polyline">
+                  <startpoint startx="410" starty="170" />
+                  <endpoint endx="250" endy="404" />
+                  <point x="300" y="170" />
+                  <point x="300" y="404" />
+                </linepath>
+              </assocwidget>
+              <assocwidget xmi.id="u0800163" localid="u0800164" type="502" seqnum="" widgetaid="u0800092" widgetbid="u0800119" indexa="0" indexb="0" totalcounta="0" totalcountb="0" linecolor="#990033" linewidth="1" textcolor="#191212" usefillcolor="0" font="Liberation Serif,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1">
+                <linepath layout="Polyline">
+                  <startpoint startx="615" starty="170" />
+                  <endpoint endx="775" endy="404" />
+                  <point x="708" y="170" />
+                  <point x="708" y="404" />
+                </linepath>
+              </assocwidget>
+            </associations>
+          </diagram>
+          <diagram xmi.id="u0800165" name="03 - Activity Diagram" type="6" isopen="0" zoom="100" documentation="Main workflow with a guarded failure path." showattribassocs="0" canvaswidth="820" canvasheight="890" backgroundcolor="#ffffff" usebackgroundcolor="1" textcolor="#191212" linecolor="#990033" linewidth="1" fillcolor="#ffffcc" usefillcolor="1" font="Liberation Serif,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" showgrid="0" snapgrid="0" snapcsgrid="0" snapx="25" snapy="25" showatts="1" showattsig="1" showops="1" showopsig="1" showscope="1" showpackage="0" showstereotype="1" autoincrementsequence="0">
+            <widgets>
+              <activitywidget xmi.id="u0800166" localid="u0800167" x="335" y="28" width="30" height="30" isinstance="0" showstereotype="1" textcolor="#191212" linecolor="#191212" linewidth="1" usefillcolor="1" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffcc" font="Liberation Serif,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="0" activitytype="0" activityname="" />
+              <activitywidget xmi.id="u0800168" localid="u0800169" x="242" y="80" width="216" height="40" isinstance="0" showstereotype="1" textcolor="#191212" linecolor="#990033" linewidth="1" usefillcolor="1" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffcc" font="Liberation Serif,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="0" activitytype="1" activityname="Choose payroll option" />
+              <activitywidget xmi.id="u0800172" localid="u0800173" x="242" y="153" width="216" height="40" isinstance="0" showstereotype="1" textcolor="#191212" linecolor="#990033" linewidth="1" usefillcolor="1" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffcc" font="Liberation Serif,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="0" activitytype="1" activityname="Load employee details" />
+              <activitywidget xmi.id="u0800176" localid="u0800177" x="242" y="226" width="216" height="40" isinstance="0" showstereotype="1" textcolor="#191212" linecolor="#990033" linewidth="1" usefillcolor="1" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffcc" font="Liberation Serif,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="0" activitytype="1" activityname="Enter salary and working days" />
+              <activitywidget xmi.id="u0800180" localid="u0800181" x="242" y="299" width="216" height="40" isinstance="0" showstereotype="1" textcolor="#191212" linecolor="#990033" linewidth="1" usefillcolor="1" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffcc" font="Liberation Serif,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="0" activitytype="1" activityname="Check leave records" />
+              <activitywidget xmi.id="u0800184" localid="u0800185" x="335" y="372" width="30" height="30" isinstance="0" showstereotype="1" textcolor="#191212" linecolor="#990033" linewidth="1" usefillcolor="1" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffcc" font="Liberation Serif,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="0" activitytype="4" activityname="" />
+              <floatingtext xmi.id="u0800188" localid="u0800189" x="375" y="348" width="136" height="19" isinstance="0" showstereotype="1" textcolor="#191212" linecolor="#990033" linewidth="1" usefillcolor="0" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffcc" font="Liberation Serif,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" role="700" text="Attendance valid?" pretext="" posttext="" />
+              <activitywidget xmi.id="u0800190" localid="u0800191" x="552" y="367" width="216" height="40" isinstance="0" showstereotype="1" textcolor="#191212" linecolor="#990033" linewidth="1" usefillcolor="1" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffcc" font="Liberation Serif,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="0" activitytype="1" activityname="Return to HR for review" />
+              <activitywidget xmi.id="u0800196" localid="u0800197" x="242" y="449" width="216" height="40" isinstance="0" showstereotype="1" textcolor="#191212" linecolor="#990033" linewidth="1" usefillcolor="1" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffcc" font="Liberation Serif,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="0" activitytype="1" activityname="Compute tax and deductions" />
+              <activitywidget xmi.id="u0800202" localid="u0800203" x="242" y="522" width="216" height="40" isinstance="0" showstereotype="1" textcolor="#191212" linecolor="#990033" linewidth="1" usefillcolor="1" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffcc" font="Liberation Serif,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="0" activitytype="1" activityname="Calculate net pay" />
+              <activitywidget xmi.id="u0800206" localid="u0800207" x="242" y="595" width="216" height="40" isinstance="0" showstereotype="1" textcolor="#191212" linecolor="#990033" linewidth="1" usefillcolor="1" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffcc" font="Liberation Serif,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="0" activitytype="1" activityname="Publish payslip" />
+              <activitywidget xmi.id="u0800210" localid="u0800211" x="335" y="668" width="30" height="30" isinstance="0" showstereotype="1" textcolor="#191212" linecolor="#990033" linewidth="1" usefillcolor="1" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffcc" font="Liberation Serif,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="0" activitytype="4" activityname="" />
+              <activitywidget xmi.id="u0800216" localid="u0800217" x="335" y="732" width="30" height="30" isinstance="0" showstereotype="1" textcolor="#191212" linecolor="#191212" linewidth="1" usefillcolor="1" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffcc" font="Liberation Serif,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="0" activitytype="2" activityname="" />
+            </widgets>
+            <messages />
+            <associations>
+              <assocwidget xmi.id="u0800170" localid="u0800171" type="515" seqnum="" widgetaid="u0800166" widgetbid="u0800168" indexa="0" indexb="0" totalcounta="0" totalcountb="0" linecolor="#990033" linewidth="1" textcolor="#191212" usefillcolor="0" font="Liberation Serif,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1">
+                <linepath layout="Direct">
+                  <startpoint startx="350.0" starty="58.0" />
+                  <endpoint endx="350.0" endy="80.0" />
+                </linepath>
+              </assocwidget>
+              <assocwidget xmi.id="u0800174" localid="u0800175" type="515" seqnum="" widgetaid="u0800168" widgetbid="u0800172" indexa="0" indexb="0" totalcounta="0" totalcountb="0" linecolor="#990033" linewidth="1" textcolor="#191212" usefillcolor="0" font="Liberation Serif,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1">
+                <linepath layout="Direct">
+                  <startpoint startx="350.0" starty="120.0" />
+                  <endpoint endx="350.0" endy="153.0" />
+                </linepath>
+              </assocwidget>
+              <assocwidget xmi.id="u0800178" localid="u0800179" type="515" seqnum="" widgetaid="u0800172" widgetbid="u0800176" indexa="0" indexb="0" totalcounta="0" totalcountb="0" linecolor="#990033" linewidth="1" textcolor="#191212" usefillcolor="0" font="Liberation Serif,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1">
+                <linepath layout="Direct">
+                  <startpoint startx="350.0" starty="193.0" />
+                  <endpoint endx="350.0" endy="226.0" />
+                </linepath>
+              </assocwidget>
+              <assocwidget xmi.id="u0800182" localid="u0800183" type="515" seqnum="" widgetaid="u0800176" widgetbid="u0800180" indexa="0" indexb="0" totalcounta="0" totalcountb="0" linecolor="#990033" linewidth="1" textcolor="#191212" usefillcolor="0" font="Liberation Serif,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1">
+                <linepath layout="Direct">
+                  <startpoint startx="350.0" starty="266.0" />
+                  <endpoint endx="350.0" endy="299.0" />
+                </linepath>
+              </assocwidget>
+              <assocwidget xmi.id="u0800186" localid="u0800187" type="515" seqnum="" widgetaid="u0800180" widgetbid="u0800184" indexa="0" indexb="0" totalcounta="0" totalcountb="0" linecolor="#990033" linewidth="1" textcolor="#191212" usefillcolor="0" font="Liberation Serif,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1">
+                <linepath layout="Direct">
+                  <startpoint startx="350.0" starty="339.0" />
+                  <endpoint endx="350.0" endy="372.0" />
+                </linepath>
+              </assocwidget>
+              <assocwidget xmi.id="u0800192" localid="u0800193" type="515" seqnum="" widgetaid="u0800184" widgetbid="u0800190" indexa="0" indexb="0" totalcounta="0" totalcountb="0" linecolor="#990033" linewidth="1" textcolor="#191212" usefillcolor="0" font="Liberation Serif,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1">
+                <floatingtext xmi.id="u0800194" localid="u0800195" x="444" y="362" width="96" height="19" isinstance="0" showstereotype="1" textcolor="#191212" linecolor="#990033" linewidth="1" usefillcolor="0" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffcc" font="Liberation Serif,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" role="703" text="[Incomplete]" pretext="" posttext="" />
+                <linepath layout="Direct">
+                  <startpoint startx="365.0" starty="387.0" />
+                  <endpoint endx="552.0" endy="387.0" />
+                </linepath>
+              </assocwidget>
+              <assocwidget xmi.id="u0800198" localid="u0800199" type="515" seqnum="" widgetaid="u0800184" widgetbid="u0800196" indexa="0" indexb="0" totalcounta="0" totalcountb="0" linecolor="#990033" linewidth="1" textcolor="#191212" usefillcolor="0" font="Liberation Serif,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1">
+                <floatingtext xmi.id="u0800200" localid="u0800201" x="362" y="414" width="56" height="19" isinstance="0" showstereotype="1" textcolor="#191212" linecolor="#990033" linewidth="1" usefillcolor="0" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffcc" font="Liberation Serif,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" role="703" text="[Valid]" pretext="" posttext="" />
+                <linepath layout="Direct">
+                  <startpoint startx="350.0" starty="402.0" />
+                  <endpoint endx="350.0" endy="449.0" />
+                </linepath>
+              </assocwidget>
+              <assocwidget xmi.id="u0800204" localid="u0800205" type="515" seqnum="" widgetaid="u0800196" widgetbid="u0800202" indexa="0" indexb="0" totalcounta="0" totalcountb="0" linecolor="#990033" linewidth="1" textcolor="#191212" usefillcolor="0" font="Liberation Serif,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1">
+                <linepath layout="Direct">
+                  <startpoint startx="350.0" starty="489.0" />
+                  <endpoint endx="350.0" endy="522.0" />
+                </linepath>
+              </assocwidget>
+              <assocwidget xmi.id="u0800208" localid="u0800209" type="515" seqnum="" widgetaid="u0800202" widgetbid="u0800206" indexa="0" indexb="0" totalcounta="0" totalcountb="0" linecolor="#990033" linewidth="1" textcolor="#191212" usefillcolor="0" font="Liberation Serif,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1">
+                <linepath layout="Direct">
+                  <startpoint startx="350.0" starty="562.0" />
+                  <endpoint endx="350.0" endy="595.0" />
+                </linepath>
+              </assocwidget>
+              <assocwidget xmi.id="u0800212" localid="u0800213" type="515" seqnum="" widgetaid="u0800206" widgetbid="u0800210" indexa="0" indexb="0" totalcounta="0" totalcountb="0" linecolor="#990033" linewidth="1" textcolor="#191212" usefillcolor="0" font="Liberation Serif,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1">
+                <linepath layout="Direct">
+                  <startpoint startx="350.0" starty="635.0" />
+                  <endpoint endx="350.0" endy="668.0" />
+                </linepath>
+              </assocwidget>
+              <assocwidget xmi.id="u0800214" localid="u0800215" type="515" seqnum="" widgetaid="u0800190" widgetbid="u0800210" indexa="0" indexb="0" totalcounta="0" totalcountb="0" linecolor="#990033" linewidth="1" textcolor="#191212" usefillcolor="0" font="Liberation Serif,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1">
+                <linepath layout="Polyline">
+                  <startpoint startx="660" starty="407.0" />
+                  <endpoint endx="365" endy="683" />
+                  <point x="660" y="683" />
+                </linepath>
+              </assocwidget>
+              <assocwidget xmi.id="u0800218" localid="u0800219" type="515" seqnum="" widgetaid="u0800210" widgetbid="u0800216" indexa="0" indexb="0" totalcounta="0" totalcountb="0" linecolor="#990033" linewidth="1" textcolor="#191212" usefillcolor="0" font="Liberation Serif,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1">
+                <linepath layout="Direct">
+                  <startpoint startx="350.0" starty="698.0" />
+                  <endpoint endx="350.0" endy="732.0" />
+                </linepath>
+              </assocwidget>
+            </associations>
+          </diagram>
+          <diagram xmi.id="u0800225" name="04 - Sequence Diagram" type="3" isopen="0" zoom="100" documentation="Successful interaction. Each synchronous call has a labeled dashed reply." showattribassocs="0" canvaswidth="1320" canvasheight="760" backgroundcolor="#ffffff" usebackgroundcolor="1" textcolor="#191212" linecolor="#990033" linewidth="1" fillcolor="#ffffcc" usefillcolor="1" font="Liberation Serif,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" showgrid="0" snapgrid="0" snapcsgrid="0" snapx="25" snapy="25" showatts="1" showattsig="1" showops="1" showopsig="1" showscope="1" showpackage="0" showstereotype="1" autoincrementsequence="0">
+            <widgets>
+              <objectwidget xmi.id="u0800010" localid="u0800226" x="42" y="45" width="159" height="40" isinstance="0" showstereotype="1" textcolor="#191212" linecolor="#990033" linewidth="1" usefillcolor="1" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffcc" font="Liberation Serif,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="0" drawasactor="0" multipleinstance="0" decon="0" />
+              <objectwidget xmi.id="u0800220" localid="u0800227" x="299" y="45" width="159" height="40" isinstance="0" showstereotype="1" textcolor="#191212" linecolor="#990033" linewidth="1" usefillcolor="1" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffcc" font="Liberation Serif,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="0" drawasactor="0" multipleinstance="0" decon="0" />
+              <objectwidget xmi.id="u0800221" localid="u0800228" x="556" y="45" width="159" height="40" isinstance="0" showstereotype="1" textcolor="#191212" linecolor="#990033" linewidth="1" usefillcolor="1" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffcc" font="Liberation Serif,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="0" drawasactor="0" multipleinstance="0" decon="0" />
+              <objectwidget xmi.id="u0800223" localid="u0800229" x="813" y="45" width="159" height="40" isinstance="0" showstereotype="1" textcolor="#191212" linecolor="#990033" linewidth="1" usefillcolor="1" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffcc" font="Liberation Serif,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="0" drawasactor="0" multipleinstance="0" decon="0" />
+              <objectwidget xmi.id="u0800224" localid="u0800230" x="1070" y="45" width="159" height="40" isinstance="0" showstereotype="1" textcolor="#191212" linecolor="#990033" linewidth="1" usefillcolor="1" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffcc" font="Liberation Serif,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="0" drawasactor="0" multipleinstance="0" decon="0" />
+              <floatingtext xmi.id="u0800235" localid="u0800236" x="146" y="142" width="104" height="19" isinstance="0" showstereotype="1" textcolor="#191212" linecolor="#990033" linewidth="1" usefillcolor="0" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffcc" font="Liberation Serif,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" role="700" text="Leave entered" pretext="" posttext="" />
+              <floatingtext xmi.id="u0800241" localid="u0800242" x="146" y="471" width="144" height="19" isinstance="0" showstereotype="1" textcolor="#191212" linecolor="#990033" linewidth="1" usefillcolor="0" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffcc" font="Liberation Serif,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" role="700" text="Attendance entered" pretext="" posttext="" />
+              <floatingtext xmi.id="u0800247" localid="u0800248" x="404" y="294" width="152" height="19" isinstance="0" showstereotype="1" textcolor="#191212" linecolor="#990033" linewidth="1" usefillcolor="0" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffcc" font="Liberation Serif,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" role="700" text="Attendance verified" pretext="" posttext="" />
+              <floatingtext xmi.id="u0800253" localid="u0800254" x="404" y="370" width="168" height="19" isinstance="0" showstereotype="1" textcolor="#191212" linecolor="#990033" linewidth="1" usefillcolor="0" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffcc" font="Liberation Serif,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" role="700" text="Deductions calculated" pretext="" posttext="" />
+              <floatingtext xmi.id="u0800259" localid="u0800260" x="404" y="446" width="104" height="19" isinstance="0" showstereotype="1" textcolor="#191212" linecolor="#990033" linewidth="1" usefillcolor="0" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffcc" font="Liberation Serif,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" role="700" text="Payroll saved" pretext="" posttext="" />
+              <floatingtext xmi.id="u0800265" localid="u0800266" x="146" y="522" width="136" height="19" isinstance="0" showstereotype="1" textcolor="#191212" linecolor="#990033" linewidth="1" usefillcolor="0" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffcc" font="Liberation Serif,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" role="700" text="Payslip displayed" pretext="" posttext="" />
+            </widgets>
+            <messages>
+              <messagewidget xmi.id="u0800232" localid="u0800233" x="121.5" y="125" width="265.0" height="45" isinstance="0" showstereotype="1" textcolor="#191212" linecolor="#990033" linewidth="1" usefillcolor="1" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffcc" font="Liberation Serif,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="0" widgetaid="u0800226" widgetbid="u0800227" seqnum="" sequencemessagetype="1000" operation="submitLeave()" textid="u0800231">
+                <floatingtext xmi.id="u0800231" localid="u0800234" x="202" y="105" width="104" height="19" isinstance="0" showstereotype="1" textcolor="#191212" linecolor="#990033" linewidth="1" usefillcolor="0" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffcc" font="Liberation Serif,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" role="704" text="submitLeave()" pretext="" posttext="" />
+              </messagewidget>
+              <messagewidget xmi.id="u0800238" localid="u0800239" x="121.5" y="201" width="265.0" height="298" isinstance="0" showstereotype="1" textcolor="#191212" linecolor="#990033" linewidth="1" usefillcolor="1" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffcc" font="Liberation Serif,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="0" widgetaid="u0800226" widgetbid="u0800227" seqnum="" sequencemessagetype="1000" operation="submitWorkingDays()" textid="u0800237">
+                <floatingtext xmi.id="u0800237" localid="u0800240" x="180" y="181" width="152" height="19" isinstance="0" showstereotype="1" textcolor="#191212" linecolor="#990033" linewidth="1" usefillcolor="0" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffcc" font="Liberation Serif,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" role="704" text="submitWorkingDays()" pretext="" posttext="" />
+              </messagewidget>
+              <messagewidget xmi.id="u0800244" localid="u0800245" x="378.5" y="277" width="265.0" height="45" isinstance="0" showstereotype="1" textcolor="#191212" linecolor="#990033" linewidth="1" usefillcolor="1" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffcc" font="Liberation Serif,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="0" widgetaid="u0800227" widgetbid="u0800228" seqnum="" sequencemessagetype="1000" operation="verifyAttendance()" textid="u0800243">
+                <floatingtext xmi.id="u0800243" localid="u0800246" x="440" y="257" width="144" height="19" isinstance="0" showstereotype="1" textcolor="#191212" linecolor="#990033" linewidth="1" usefillcolor="0" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffcc" font="Liberation Serif,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" role="704" text="verifyAttendance()" pretext="" posttext="" />
+              </messagewidget>
+              <messagewidget xmi.id="u0800250" localid="u0800251" x="378.5" y="353" width="522.0" height="45" isinstance="0" showstereotype="1" textcolor="#191212" linecolor="#990033" linewidth="1" usefillcolor="1" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffcc" font="Liberation Serif,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="0" widgetaid="u0800227" widgetbid="u0800229" seqnum="" sequencemessagetype="1000" operation="applyDeductions()" textid="u0800249">
+                <floatingtext xmi.id="u0800249" localid="u0800252" x="573" y="333" width="136" height="19" isinstance="0" showstereotype="1" textcolor="#191212" linecolor="#990033" linewidth="1" usefillcolor="0" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffcc" font="Liberation Serif,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" role="704" text="applyDeductions()" pretext="" posttext="" />
+              </messagewidget>
+              <messagewidget xmi.id="u0800256" localid="u0800257" x="378.5" y="429" width="779.0" height="45" isinstance="0" showstereotype="1" textcolor="#191212" linecolor="#990033" linewidth="1" usefillcolor="1" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffcc" font="Liberation Serif,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="0" widgetaid="u0800227" widgetbid="u0800230" seqnum="" sequencemessagetype="1000" operation="savePayroll()" textid="u0800255">
+                <floatingtext xmi.id="u0800255" localid="u0800258" x="716" y="409" width="104" height="19" isinstance="0" showstereotype="1" textcolor="#191212" linecolor="#990033" linewidth="1" usefillcolor="0" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffcc" font="Liberation Serif,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" role="704" text="savePayroll()" pretext="" posttext="" />
+              </messagewidget>
+              <messagewidget xmi.id="u0800262" localid="u0800263" x="121.5" y="505" width="265.0" height="45" isinstance="0" showstereotype="1" textcolor="#191212" linecolor="#990033" linewidth="1" usefillcolor="1" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffcc" font="Liberation Serif,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="0" widgetaid="u0800226" widgetbid="u0800227" seqnum="" sequencemessagetype="1000" operation="viewPayslip()" textid="u0800261">
+                <floatingtext xmi.id="u0800261" localid="u0800264" x="202" y="485" width="104" height="19" isinstance="0" showstereotype="1" textcolor="#191212" linecolor="#990033" linewidth="1" usefillcolor="0" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffcc" font="Liberation Serif,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" role="704" text="viewPayslip()" pretext="" posttext="" />
+              </messagewidget>
+            </messages>
+            <associations />
+          </diagram>
+          <diagram xmi.id="u0800267" name="05 - Communication Diagram" type="4" isopen="0" zoom="100" documentation="Numbering mirrors the sequence diagram. Nested calls use dotted numbering." showattribassocs="0" canvaswidth="1210" canvasheight="650" backgroundcolor="#ffffff" usebackgroundcolor="1" textcolor="#191212" linecolor="#990033" linewidth="1" fillcolor="#ffffcc" usefillcolor="1" font="Liberation Serif,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" showgrid="0" snapgrid="0" snapcsgrid="0" snapx="25" snapy="25" showatts="1" showattsig="1" showops="1" showopsig="1" showscope="1" showpackage="0" showstereotype="1" autoincrementsequence="0">
+            <widgets>
+              <objectwidget xmi.id="u0800010" localid="u0800268" x="32" y="280" width="160" height="54" isinstance="0" showstereotype="1" textcolor="#191212" linecolor="#990033" linewidth="1" usefillcolor="1" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffcc" font="Liberation Serif,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="0" drawasactor="0" multipleinstance="0" decon="0" />
+              <objectwidget xmi.id="u0800220" localid="u0800269" x="495" y="280" width="184" height="54" isinstance="0" showstereotype="1" textcolor="#191212" linecolor="#990033" linewidth="1" usefillcolor="1" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffcc" font="Liberation Serif,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="0" drawasactor="0" multipleinstance="0" decon="0" />
+              <objectwidget xmi.id="u0800221" localid="u0800270" x="995" y="65" width="172" height="54" isinstance="0" showstereotype="1" textcolor="#191212" linecolor="#990033" linewidth="1" usefillcolor="1" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffcc" font="Liberation Serif,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="0" drawasactor="0" multipleinstance="0" decon="0" />
+              <objectwidget xmi.id="u0800223" localid="u0800271" x="995" y="280" width="172" height="54" isinstance="0" showstereotype="1" textcolor="#191212" linecolor="#990033" linewidth="1" usefillcolor="1" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffcc" font="Liberation Serif,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="0" drawasactor="0" multipleinstance="0" decon="0" />
+              <objectwidget xmi.id="u0800224" localid="u0800272" x="995" y="500" width="172" height="54" isinstance="0" showstereotype="1" textcolor="#191212" linecolor="#990033" linewidth="1" usefillcolor="1" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffcc" font="Liberation Serif,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="0" drawasactor="0" multipleinstance="0" decon="0" />
+            </widgets>
+            <messages />
+            <associations>
+              <assocwidget xmi.id="u0800273" localid="u0800274" type="520" seqnum="1" widgetaid="u0800268" widgetbid="u0800269" indexa="0" indexb="0" totalcounta="0" totalcountb="0" linecolor="#990033" linewidth="1" textcolor="#191212" usefillcolor="0" font="Liberation Serif,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1">
+                <floatingtext xmi.id="u0800275" localid="u0800276" x="252" y="226" width="104" height="19" isinstance="0" showstereotype="1" textcolor="#191212" linecolor="#990033" linewidth="1" usefillcolor="0" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffcc" font="Liberation Serif,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" role="706" text="submitLeave()" pretext="" posttext="" />
+                <linepath layout="Polyline">
+                  <startpoint startx="192.0" starty="295.0" />
+                  <endpoint endx="495.0" endy="295.0" />
+                  <point x="242.0" y="251.0" />
+                  <point x="445.0" y="251.0" />
+                </linepath>
+              </assocwidget>
+              <assocwidget xmi.id="u0800277" localid="u0800278" type="520" seqnum="2" widgetaid="u0800268" widgetbid="u0800269" indexa="0" indexb="0" totalcounta="0" totalcountb="0" linecolor="#990033" linewidth="1" textcolor="#191212" usefillcolor="0" font="Liberation Serif,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1">
+                <floatingtext xmi.id="u0800279" localid="u0800280" x="252" y="282" width="152" height="19" isinstance="0" showstereotype="1" textcolor="#191212" linecolor="#990033" linewidth="1" usefillcolor="0" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffcc" font="Liberation Serif,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" role="706" text="submitWorkingDays()" pretext="" posttext="" />
+                <linepath layout="Polyline">
+                  <startpoint startx="192.0" starty="307.0" />
+                  <endpoint endx="495.0" endy="307.0" />
+                  <point x="242.0" y="307.0" />
+                  <point x="445.0" y="307.0" />
+                </linepath>
+              </assocwidget>
+              <assocwidget xmi.id="u0800281" localid="u0800282" type="520" seqnum="3" widgetaid="u0800268" widgetbid="u0800269" indexa="0" indexb="0" totalcounta="0" totalcountb="0" linecolor="#990033" linewidth="1" textcolor="#191212" usefillcolor="0" font="Liberation Serif,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1">
+                <floatingtext xmi.id="u0800283" localid="u0800284" x="252" y="338" width="104" height="19" isinstance="0" showstereotype="1" textcolor="#191212" linecolor="#990033" linewidth="1" usefillcolor="0" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffcc" font="Liberation Serif,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" role="706" text="viewPayslip()" pretext="" posttext="" />
+                <linepath layout="Polyline">
+                  <startpoint startx="192.0" starty="319.0" />
+                  <endpoint endx="495.0" endy="319.0" />
+                  <point x="242.0" y="363.0" />
+                  <point x="445.0" y="363.0" />
+                </linepath>
+              </assocwidget>
+              <assocwidget xmi.id="u0800285" localid="u0800286" type="520" seqnum="2.1" widgetaid="u0800269" widgetbid="u0800270" indexa="0" indexb="0" totalcounta="0" totalcountb="0" linecolor="#990033" linewidth="1" textcolor="#191212" usefillcolor="0" font="Liberation Serif,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1">
+                <floatingtext xmi.id="u0800287" localid="u0800288" x="681" y="67" width="144" height="19" isinstance="0" showstereotype="1" textcolor="#191212" linecolor="#990033" linewidth="1" usefillcolor="0" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffcc" font="Liberation Serif,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" role="706" text="verifyAttendance()" pretext="" posttext="" />
+                <linepath layout="Polyline">
+                  <startpoint startx="627.48" starty="280.0" />
+                  <endpoint endx="995.0" endy="92.0" />
+                  <point x="672.48" y="92.0" />
+                  <point x="950.0" y="92.0" />
+                </linepath>
+              </assocwidget>
+              <assocwidget xmi.id="u0800289" localid="u0800290" type="520" seqnum="2.2" widgetaid="u0800269" widgetbid="u0800271" indexa="0" indexb="0" totalcounta="0" totalcountb="0" linecolor="#990033" linewidth="1" textcolor="#191212" usefillcolor="0" font="Liberation Serif,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1">
+                <floatingtext xmi.id="u0800291" localid="u0800292" x="733" y="282" width="136" height="19" isinstance="0" showstereotype="1" textcolor="#191212" linecolor="#990033" linewidth="1" usefillcolor="0" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffcc" font="Liberation Serif,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" role="706" text="applyDeductions()" pretext="" posttext="" />
+                <linepath layout="Polyline">
+                  <startpoint startx="679.0" starty="307.0" />
+                  <endpoint endx="995.0" endy="307.0" />
+                  <point x="724.0" y="307.0" />
+                  <point x="950.0" y="307.0" />
+                </linepath>
+              </assocwidget>
+              <assocwidget xmi.id="u0800293" localid="u0800294" type="520" seqnum="2.3" widgetaid="u0800269" widgetbid="u0800272" indexa="0" indexb="0" totalcounta="0" totalcountb="0" linecolor="#990033" linewidth="1" textcolor="#191212" usefillcolor="0" font="Liberation Serif,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1">
+                <floatingtext xmi.id="u0800295" localid="u0800296" x="681" y="502" width="104" height="19" isinstance="0" showstereotype="1" textcolor="#191212" linecolor="#990033" linewidth="1" usefillcolor="0" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffcc" font="Liberation Serif,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" role="706" text="savePayroll()" pretext="" posttext="" />
+                <linepath layout="Polyline">
+                  <startpoint startx="627.48" starty="334.0" />
+                  <endpoint endx="995.0" endy="527.0" />
+                  <point x="672.48" y="527.0" />
+                  <point x="950.0" y="527.0" />
+                </linepath>
+              </assocwidget>
+            </associations>
+          </diagram>
+          <diagram xmi.id="u0800297" name="06 - Statechart Diagram" type="5" isopen="0" zoom="100" documentation="Payroll run lifecycle." showattribassocs="0" canvaswidth="1030" canvasheight="575" backgroundcolor="#ffffff" usebackgroundcolor="1" textcolor="#191212" linecolor="#990033" linewidth="1" fillcolor="#ffffcc" usefillcolor="1" font="Liberation Serif,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" showgrid="0" snapgrid="0" snapcsgrid="0" snapx="25" snapy="25" showatts="1" showattsig="1" showops="1" showopsig="1" showscope="1" showpackage="0" showstereotype="1" autoincrementsequence="0">
+            <widgets>
+              <floatingtext xmi.id="u0800298" localid="u0800299" x="42" y="40" width="168" height="19" isinstance="0" showstereotype="1" textcolor="#191212" linecolor="#990033" linewidth="1" usefillcolor="0" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffcc" font="Liberation Serif,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" role="700" text="Payroll run lifecycle" pretext="" posttext="" />
+              <statewidget xmi.id="u0800300" localid="u0800301" x="42" y="145" width="15" height="15" isinstance="0" showstereotype="1" textcolor="#191212" linecolor="#191212" linewidth="1" usefillcolor="1" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffcc" font="Liberation Serif,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="0" statetype="0" statename="" />
+              <statewidget xmi.id="u0800302" localid="u0800303" x="138" y="140" width="40" height="25" isinstance="0" showstereotype="1" textcolor="#191212" linecolor="#990033" linewidth="1" usefillcolor="1" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffcc" font="Liberation Serif,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="0" statetype="1" statename="Draft" />
+              <statewidget xmi.id="u0800304" localid="u0800305" x="398" y="140" width="113" height="25" isinstance="0" showstereotype="1" textcolor="#191212" linecolor="#990033" linewidth="1" usefillcolor="1" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffcc" font="Liberation Serif,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="0" statetype="1" statename="Attendance Verified" />
+              <statewidget xmi.id="u0800306" localid="u0800307" x="658" y="140" width="126" height="25" isinstance="0" showstereotype="1" textcolor="#191212" linecolor="#990033" linewidth="1" usefillcolor="1" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffcc" font="Liberation Serif,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="0" statetype="1" statename="Deductions Calculated" />
+              <statewidget xmi.id="u0800308" localid="u0800309" x="658" y="365" width="106" height="25" isinstance="0" showstereotype="1" textcolor="#191212" linecolor="#990033" linewidth="1" usefillcolor="1" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffcc" font="Liberation Serif,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="0" statetype="1" statename="Payslips Published" />
+              <statewidget xmi.id="u0800310" localid="u0800311" x="398" y="365" width="55" height="25" isinstance="0" showstereotype="1" textcolor="#191212" linecolor="#990033" linewidth="1" usefillcolor="1" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffcc" font="Liberation Serif,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="0" statetype="1" statename="On Hold" />
+              <statewidget xmi.id="u0800312" localid="u0800313" x="1000" y="370" width="15" height="15" isinstance="0" showstereotype="1" textcolor="#191212" linecolor="#191212" linewidth="1" usefillcolor="1" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffcc" font="Liberation Serif,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="0" statetype="2" statename="" />
+            </widgets>
+            <messages />
+            <associations>
+              <assocwidget xmi.id="u0800314" localid="u0800315" type="514" seqnum="" widgetaid="u0800300" widgetbid="u0800302" indexa="0" indexb="0" totalcounta="0" totalcountb="0" linecolor="#990033" linewidth="1" textcolor="#191212" usefillcolor="0" font="Liberation Serif,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1">
+                <floatingtext xmi.id="u0800316" localid="u0800317" x="37" y="115" width="88" height="19" isinstance="0" showstereotype="1" textcolor="#191212" linecolor="#990033" linewidth="1" usefillcolor="0" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffcc" font="Liberation Serif,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" role="703" text="open period" pretext="" posttext="" />
+                <linepath layout="Direct">
+                  <startpoint startx="57.0" starty="152.5" />
+                  <endpoint endx="138.0" endy="152.5" />
+                </linepath>
+              </assocwidget>
+              <assocwidget xmi.id="u0800318" localid="u0800319" type="514" seqnum="" widgetaid="u0800302" widgetbid="u0800304" indexa="0" indexb="0" totalcounta="0" totalcountb="0" linecolor="#990033" linewidth="1" textcolor="#191212" usefillcolor="0" font="Liberation Serif,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1">
+                <floatingtext xmi.id="u0800320" localid="u0800321" x="191" y="128" width="152" height="19" isinstance="0" showstereotype="1" textcolor="#191212" linecolor="#990033" linewidth="1" usefillcolor="0" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffcc" font="Liberation Serif,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" role="703" text="verify working days" pretext="" posttext="" />
+                <linepath layout="Direct">
+                  <startpoint startx="178.0" starty="152.5" />
+                  <endpoint endx="398.0" endy="152.5" />
+                </linepath>
+              </assocwidget>
+              <assocwidget xmi.id="u0800322" localid="u0800323" type="514" seqnum="" widgetaid="u0800304" widgetbid="u0800306" indexa="0" indexb="0" totalcounta="0" totalcountb="0" linecolor="#990033" linewidth="1" textcolor="#191212" usefillcolor="0" font="Liberation Serif,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1">
+                <floatingtext xmi.id="u0800324" localid="u0800325" x="524" y="128" width="200" height="19" isinstance="0" showstereotype="1" textcolor="#191212" linecolor="#990033" linewidth="1" usefillcolor="0" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffcc" font="Liberation Serif,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" role="703" text="apply tax and leave rules" pretext="" posttext="" />
+                <linepath layout="Direct">
+                  <startpoint startx="511.0" starty="152.5" />
+                  <endpoint endx="658.0" endy="152.5" />
+                </linepath>
+              </assocwidget>
+              <assocwidget xmi.id="u0800326" localid="u0800327" type="514" seqnum="" widgetaid="u0800306" widgetbid="u0800308" indexa="0" indexb="0" totalcounta="0" totalcountb="0" linecolor="#990033" linewidth="1" textcolor="#191212" usefillcolor="0" font="Liberation Serif,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1">
+                <floatingtext xmi.id="u0800328" localid="u0800329" x="732" y="273" width="144" height="19" isinstance="0" showstereotype="1" textcolor="#191212" linecolor="#990033" linewidth="1" usefillcolor="0" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffcc" font="Liberation Serif,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" role="703" text="publish [approved]" pretext="" posttext="" />
+                <linepath layout="Polyline">
+                  <startpoint startx="720.44" starty="165.0" />
+                  <endpoint endx="711.56" endy="365.0" />
+                  <point x="720.44" y="280" />
+                  <point x="711.0" y="280" />
+                </linepath>
+              </assocwidget>
+              <assocwidget xmi.id="u0800330" localid="u0800331" type="514" seqnum="" widgetaid="u0800306" widgetbid="u0800310" indexa="0" indexb="0" totalcounta="0" totalcountb="0" linecolor="#990033" linewidth="1" textcolor="#191212" usefillcolor="0" font="Liberation Serif,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1">
+                <floatingtext xmi.id="u0800332" localid="u0800333" x="456" y="214" width="176" height="19" isinstance="0" showstereotype="1" textcolor="#191212" linecolor="#990033" linewidth="1" usefillcolor="0" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffcc" font="Liberation Serif,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" role="703" text="hold [review required]" pretext="" posttext="" />
+                <linepath layout="Polyline">
+                  <startpoint startx="704.58" starty="165.0" />
+                  <endpoint endx="441.92" endy="365.0" />
+                  <point x="704.58" y="238" />
+                  <point x="441.92" y="238" />
+                </linepath>
+              </assocwidget>
+              <assocwidget xmi.id="u0800334" localid="u0800335" type="514" seqnum="" widgetaid="u0800308" widgetbid="u0800312" indexa="0" indexb="0" totalcounta="0" totalcountb="0" linecolor="#990033" linewidth="1" textcolor="#191212" usefillcolor="0" font="Liberation Serif,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1">
+                <floatingtext xmi.id="u0800336" localid="u0800337" x="795" y="348" width="160" height="19" isinstance="0" showstereotype="1" textcolor="#191212" linecolor="#990033" linewidth="1" usefillcolor="0" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffcc" font="Liberation Serif,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" role="703" text="close payroll period" pretext="" posttext="" />
+                <linepath layout="Direct">
+                  <startpoint startx="764.0" starty="377.5" />
+                  <endpoint endx="1000.0" endy="377.5" />
+                </linepath>
+              </assocwidget>
+              <assocwidget xmi.id="u0800338" localid="u0800339" type="514" seqnum="" widgetaid="u0800310" widgetbid="u0800312" indexa="0" indexb="0" totalcounta="0" totalcountb="0" linecolor="#990033" linewidth="1" textcolor="#191212" usefillcolor="0" font="Liberation Serif,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1">
+                <floatingtext xmi.id="u0800340" localid="u0800341" x="597" y="457" width="144" height="19" isinstance="0" showstereotype="1" textcolor="#191212" linecolor="#990033" linewidth="1" usefillcolor="0" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffcc" font="Liberation Serif,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" role="703" text="record hold reason" pretext="" posttext="" />
+                <linepath layout="Polyline">
+                  <startpoint startx="425.5" starty="390" />
+                  <endpoint endx="1007.5" endy="385" />
+                  <point x="425.5" y="481" />
+                  <point x="1007.5" y="481" />
+                </linepath>
+              </assocwidget>
+            </associations>
+          </diagram>
+          <diagram xmi.id="u0800391" name="09 - Package Diagram" type="1" isopen="0" zoom="100" documentation="Native class workspace containing UML packages." showattribassocs="0" canvaswidth="750" canvasheight="510" backgroundcolor="#ffffff" usebackgroundcolor="1" textcolor="#191212" linecolor="#990033" linewidth="1" fillcolor="#ffffcc" usefillcolor="1" font="Liberation Serif,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" showgrid="0" snapgrid="0" snapcsgrid="0" snapx="25" snapy="25" showatts="1" showattsig="1" showops="1" showopsig="1" showscope="1" showpackage="0" showstereotype="1" autoincrementsequence="0">
+            <widgets>
+              <packagewidget xmi.id="u0800082" localid="u0800392" x="121" y="35" width="386" height="86" isinstance="0" showstereotype="1" textcolor="#191212" linecolor="#990033" linewidth="1" usefillcolor="1" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffcc" font="Liberation Serif,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="0" />
+              <packagewidget xmi.id="u0800083" localid="u0800393" x="121" y="183" width="386" height="86" isinstance="0" showstereotype="1" textcolor="#191212" linecolor="#990033" linewidth="1" usefillcolor="1" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffcc" font="Liberation Serif,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="0" />
+              <packagewidget xmi.id="u0800084" localid="u0800394" x="121" y="331" width="386" height="86" isinstance="0" showstereotype="1" textcolor="#191212" linecolor="#990033" linewidth="1" usefillcolor="1" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffcc" font="Liberation Serif,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="0" />
+            </widgets>
+            <messages />
+            <associations>
+              <assocwidget xmi.id="u0800395" localid="u0800396" type="502" seqnum="" widgetaid="u0800082" widgetbid="u0800083" indexa="0" indexb="0" totalcounta="0" totalcountb="0" linecolor="#990033" linewidth="1" textcolor="#191212" usefillcolor="0" font="Liberation Serif,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1">
+                <linepath layout="Direct">
+                  <startpoint startx="314.0" starty="121.0" />
+                  <endpoint endx="314.0" endy="183.0" />
+                </linepath>
+              </assocwidget>
+              <assocwidget xmi.id="u0800397" localid="u0800398" type="502" seqnum="" widgetaid="u0800083" widgetbid="u0800084" indexa="0" indexb="0" totalcounta="0" totalcountb="0" linecolor="#990033" linewidth="1" textcolor="#191212" usefillcolor="0" font="Liberation Serif,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1">
+                <linepath layout="Direct">
+                  <startpoint startx="314.0" starty="269.0" />
+                  <endpoint endx="314.0" endy="331.0" />
+                </linepath>
+              </assocwidget>
+            </associations>
+          </diagram>
+        </diagrams>
+      </xmi:Extension>
+      <packagedElement xmi:type="uml:Association" xmi:id="u0800131" name="">
+        <ownedEnd xmi:type="uml:AssociationEnd" xmi:id="u0800132" name="" type="u0800085" aggregation="none" isNavigable="true" changeability="changeable" multiplicity="1" />
+        <ownedEnd xmi:type="uml:AssociationEnd" xmi:id="u0800133" name="" type="u0800092" aggregation="none" isNavigable="true" changeability="changeable" multiplicity="0..*" />
+      </packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="u0800139" name="">
+        <ownedEnd xmi:type="uml:AssociationEnd" xmi:id="u0800140" name="" type="u0800092" aggregation="none" isNavigable="true" changeability="changeable" multiplicity="0..*" />
+        <ownedEnd xmi:type="uml:AssociationEnd" xmi:id="u0800141" name="" type="u0800099" aggregation="none" isNavigable="true" changeability="changeable" multiplicity="1" />
+      </packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="u0800147" name="">
+        <ownedEnd xmi:type="uml:AssociationEnd" xmi:id="u0800148" name="" type="u0800092" aggregation="composite" isNavigable="true" changeability="changeable" multiplicity="1" />
+        <ownedEnd xmi:type="uml:AssociationEnd" xmi:id="u0800149" name="" type="u0800106" aggregation="none" isNavigable="true" changeability="changeable" multiplicity="0..1" />
+      </packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="u0800155" name="">
+        <ownedEnd xmi:type="uml:AssociationEnd" xmi:id="u0800156" name="" type="u0800092" aggregation="none" isNavigable="true" changeability="changeable" multiplicity="0..*" />
+        <ownedEnd xmi:type="uml:AssociationEnd" xmi:id="u0800157" name="" type="u0800112" aggregation="none" isNavigable="true" changeability="changeable" multiplicity="1" />
+      </packagedElement>
+      <packagedElement xmi:type="uml:Dependency" xmi:id="u0800163" name="" client="u0800092" supplier="u0800119" />
+      <packagedElement xmi:type="uml:Instance" xmi:id="u0800220" name="PayrollRun" classifier="u0800092" />
+      <packagedElement xmi:type="uml:Instance" xmi:id="u0800221" name="AttendanceRecord" classifier="u0800099" />
+      <packagedElement xmi:type="uml:Instance" xmi:id="u0800222" name="Payslip" classifier="u0800106" />
+      <packagedElement xmi:type="uml:Instance" xmi:id="u0800223" name="PayrollPolicy" classifier="u0800112" />
+      <packagedElement xmi:type="uml:Instance" xmi:id="u0800224" name="PersonnelStore" classifier="u0800119" />
+      <packagedElement xmi:type="uml:Dependency" xmi:id="u0800395" name="" client="u0800082" supplier="u0800083" />
+      <packagedElement xmi:type="uml:Dependency" xmi:id="u0800397" name="" client="u0800083" supplier="u0800084" />
+    </packagedElement>
+    <packagedElement xmi:type="uml:Model" xmi:id="Use_Case_View" name="Use Case View" stereotype="folder">
+      <xmi:Extension extender="umbrello">
+        <diagrams resolution="96">
+          <diagram xmi.id="u0800005" name="01 - Use Case Diagram" type="2" isopen="1" zoom="100" documentation="Software Personnel Management System" showattribassocs="0" canvaswidth="1060" canvasheight="500" backgroundcolor="#ffffff" usebackgroundcolor="1" textcolor="#191212" linecolor="#990033" linewidth="1" fillcolor="#ffffcc" usefillcolor="1" font="Liberation Serif,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" showgrid="0" snapgrid="0" snapcsgrid="0" snapx="25" snapy="25" showatts="1" showattsig="1" showops="1" showopsig="1" showscope="1" showpackage="0" showstereotype="1" autoincrementsequence="0">
+            <widgets>
+              <boxwidget xmi.id="u0800006" localid="u0800007" x="210" y="32" width="650" height="446" isinstance="0" showstereotype="1" textcolor="#191212" linecolor="#990033" linewidth="1" usefillcolor="0" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffcc" font="Liberation Serif,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="0" />
+              <floatingtext xmi.id="u0800008" localid="u0800009" x="232" y="45" width="288" height="19" isinstance="0" showstereotype="1" textcolor="#191212" linecolor="#990033" linewidth="1" usefillcolor="0" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffcc" font="Liberation Serif,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" role="700" text="Software Personnel Management System" pretext="" posttext="" />
+              <actorwidget xmi.id="u0800010" localid="u0800012" x="35" y="223" width="130" height="72" isinstance="0" showstereotype="1" textcolor="#191212" linecolor="#990033" linewidth="1" usefillcolor="1" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffcc" font="Liberation Serif,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="0" />
+              <actorwidget xmi.id="u0800011" localid="u0800013" x="883" y="110" width="220" height="72" isinstance="0" showstereotype="1" textcolor="#191212" linecolor="#990033" linewidth="1" usefillcolor="1" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffcc" font="Liberation Serif,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="0" />
+              <usecasewidget xmi.id="u0800014" localid="u0800015" x="255" y="87" width="195" height="47" isinstance="0" showstereotype="1" textcolor="#191212" linecolor="#990033" linewidth="1" usefillcolor="1" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffcc" font="Liberation Serif,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="0" />
+              <usecasewidget xmi.id="u0800020" localid="u0800021" x="255" y="163" width="195" height="47" isinstance="0" showstereotype="1" textcolor="#191212" linecolor="#990033" linewidth="1" usefillcolor="1" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffcc" font="Liberation Serif,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="0" />
+              <usecasewidget xmi.id="u0800026" localid="u0800027" x="255" y="239" width="195" height="47" isinstance="0" showstereotype="1" textcolor="#191212" linecolor="#990033" linewidth="1" usefillcolor="1" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffcc" font="Liberation Serif,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="0" />
+              <usecasewidget xmi.id="u0800032" localid="u0800033" x="255" y="315" width="195" height="47" isinstance="0" showstereotype="1" textcolor="#191212" linecolor="#990033" linewidth="1" usefillcolor="1" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffcc" font="Liberation Serif,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="0" />
+              <usecasewidget xmi.id="u0800038" localid="u0800039" x="255" y="391" width="195" height="47" isinstance="0" showstereotype="1" textcolor="#191212" linecolor="#990033" linewidth="1" usefillcolor="1" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffcc" font="Liberation Serif,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="0" />
+              <usecasewidget xmi.id="u0800044" localid="u0800045" x="620" y="87" width="195" height="47" isinstance="0" showstereotype="1" textcolor="#191212" linecolor="#990033" linewidth="1" usefillcolor="1" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffcc" font="Liberation Serif,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="0" />
+              <usecasewidget xmi.id="u0800050" localid="u0800051" x="620" y="163" width="195" height="47" isinstance="0" showstereotype="1" textcolor="#191212" linecolor="#990033" linewidth="1" usefillcolor="1" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffcc" font="Liberation Serif,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="0" />
+              <usecasewidget xmi.id="u0800056" localid="u0800057" x="620" y="239" width="195" height="47" isinstance="0" showstereotype="1" textcolor="#191212" linecolor="#990033" linewidth="1" usefillcolor="1" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffcc" font="Liberation Serif,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="0" />
+              <usecasewidget xmi.id="u0800062" localid="u0800063" x="620" y="315" width="195" height="47" isinstance="0" showstereotype="1" textcolor="#191212" linecolor="#990033" linewidth="1" usefillcolor="1" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffcc" font="Liberation Serif,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="0" />
+              <usecasewidget xmi.id="u0800068" localid="u0800069" x="620" y="391" width="195" height="47" isinstance="0" showstereotype="1" textcolor="#191212" linecolor="#990033" linewidth="1" usefillcolor="1" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffcc" font="Liberation Serif,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="0" />
+            </widgets>
+            <messages />
+            <associations>
+              <assocwidget xmi.id="u0800016" localid="u0800019" type="503" seqnum="" widgetaid="u0800010" widgetbid="u0800014" indexa="0" indexb="0" totalcounta="0" totalcountb="0" linecolor="#990033" linewidth="1" textcolor="#191212" usefillcolor="0" font="Liberation Serif,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1">
+                <linepath layout="Direct">
+                  <startpoint startx="112.0" starty="255.0" />
+                  <endpoint endx="316.2" endy="132.31" />
+                </linepath>
+              </assocwidget>
+              <assocwidget xmi.id="u0800022" localid="u0800025" type="503" seqnum="" widgetaid="u0800010" widgetbid="u0800020" indexa="0" indexb="0" totalcounta="0" totalcountb="0" linecolor="#990033" linewidth="1" textcolor="#191212" usefillcolor="0" font="Liberation Serif,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1">
+                <linepath layout="Direct">
+                  <startpoint startx="112.0" starty="255.0" />
+                  <endpoint endx="289.52" endy="204.44" />
+                </linepath>
+              </assocwidget>
+              <assocwidget xmi.id="u0800028" localid="u0800031" type="503" seqnum="" widgetaid="u0800010" widgetbid="u0800026" indexa="0" indexb="0" totalcounta="0" totalcountb="0" linecolor="#990033" linewidth="1" textcolor="#191212" usefillcolor="0" font="Liberation Serif,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1">
+                <linepath layout="Direct">
+                  <startpoint startx="112.0" starty="255.0" />
+                  <endpoint endx="255.81" endy="259.48" />
+                </linepath>
+              </assocwidget>
+              <assocwidget xmi.id="u0800034" localid="u0800037" type="503" seqnum="" widgetaid="u0800010" widgetbid="u0800032" indexa="0" indexb="0" totalcounta="0" totalcountb="0" linecolor="#990033" linewidth="1" textcolor="#191212" usefillcolor="0" font="Liberation Serif,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1">
+                <linepath layout="Direct">
+                  <startpoint startx="112.0" starty="255.0" />
+                  <endpoint endx="296.9" endy="319.2" />
+                </linepath>
+              </assocwidget>
+              <assocwidget xmi.id="u0800040" localid="u0800043" type="503" seqnum="" widgetaid="u0800010" widgetbid="u0800038" indexa="0" indexb="0" totalcounta="0" totalcountb="0" linecolor="#990033" linewidth="1" textcolor="#191212" usefillcolor="0" font="Liberation Serif,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1">
+                <linepath layout="Direct">
+                  <startpoint startx="112.0" starty="255.0" />
+                  <endpoint endx="319.2" endy="392.41" />
+                </linepath>
+              </assocwidget>
+              <assocwidget xmi.id="u0800046" localid="u0800049" type="503" seqnum="" widgetaid="u0800011" widgetbid="u0800044" indexa="0" indexb="0" totalcounta="0" totalcountb="0" linecolor="#990033" linewidth="1" textcolor="#191212" usefillcolor="0" font="Liberation Serif,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1">
+                <linepath layout="Direct">
+                  <startpoint startx="981.0" starty="142.0" />
+                  <endpoint endx="804.85" endy="120.94" />
+                </linepath>
+              </assocwidget>
+              <assocwidget xmi.id="u0800052" localid="u0800055" type="503" seqnum="" widgetaid="u0800011" widgetbid="u0800050" indexa="0" indexb="0" totalcounta="0" totalcountb="0" linecolor="#990033" linewidth="1" textcolor="#191212" usefillcolor="0" font="Liberation Serif,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1">
+                <linepath layout="Direct">
+                  <startpoint startx="981.0" starty="142.0" />
+                  <endpoint endx="797.35" endy="173.01" />
+                </linepath>
+              </assocwidget>
+              <assocwidget xmi.id="u0800058" localid="u0800061" type="503" seqnum="" widgetaid="u0800011" widgetbid="u0800056" indexa="0" indexb="0" totalcounta="0" totalcountb="0" linecolor="#990033" linewidth="1" textcolor="#191212" usefillcolor="0" font="Liberation Serif,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1">
+                <linepath layout="Polyline">
+                  <startpoint startx="981.0" starty="142.0" />
+                  <endpoint endx="815.0" endy="262.5" />
+                  <point x="840" y="154.0" />
+                  <point x="840" y="262.5" />
+                </linepath>
+              </assocwidget>
+              <assocwidget xmi.id="u0800064" localid="u0800067" type="503" seqnum="" widgetaid="u0800011" widgetbid="u0800062" indexa="0" indexb="0" totalcounta="0" totalcountb="0" linecolor="#990033" linewidth="1" textcolor="#191212" usefillcolor="0" font="Liberation Serif,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1">
+                <linepath layout="Polyline">
+                  <startpoint startx="981.0" starty="142.0" />
+                  <endpoint endx="815.0" endy="338.5" />
+                  <point x="830" y="166.0" />
+                  <point x="830" y="338.5" />
+                </linepath>
+              </assocwidget>
+              <assocwidget xmi.id="u0800070" localid="u0800073" type="503" seqnum="" widgetaid="u0800011" widgetbid="u0800068" indexa="0" indexb="0" totalcounta="0" totalcountb="0" linecolor="#990033" linewidth="1" textcolor="#191212" usefillcolor="0" font="Liberation Serif,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1">
+                <linepath layout="Polyline">
+                  <startpoint startx="981.0" starty="142.0" />
+                  <endpoint endx="815.0" endy="414.5" />
+                  <point x="835" y="178.0" />
+                  <point x="835" y="414.5" />
+                </linepath>
+              </assocwidget>
+              <assocwidget xmi.id="u0800074" localid="u0800075" type="502" seqnum="" widgetaid="u0800056" widgetbid="u0800062" indexa="0" indexb="0" totalcounta="0" totalcountb="0" linecolor="#990033" linewidth="1" textcolor="#191212" usefillcolor="0" font="Liberation Serif,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1">
+                <floatingtext xmi.id="u0800076" localid="u0800077" x="510" y="290" width="72" height="19" isinstance="0" showstereotype="1" textcolor="#191212" linecolor="#990033" linewidth="1" usefillcolor="0" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffcc" font="Liberation Serif,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" role="703" text="«include»" pretext="" posttext="" />
+                <linepath layout="Polyline">
+                  <startpoint startx="620.0" starty="262.5" />
+                  <endpoint endx="620.0" endy="338.5" />
+                  <point x="568.0" y="262.5" />
+                  <point x="568.0" y="338.5" />
+                </linepath>
+              </assocwidget>
+              <assocwidget xmi.id="u0800078" localid="u0800079" type="502" seqnum="" widgetaid="u0800038" widgetbid="u0800068" indexa="0" indexb="0" totalcounta="0" totalcountb="0" linecolor="#990033" linewidth="1" textcolor="#191212" usefillcolor="0" font="Liberation Serif,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1">
+                <floatingtext xmi.id="u0800080" localid="u0800081" x="502" y="392" width="72" height="19" isinstance="0" showstereotype="1" textcolor="#191212" linecolor="#990033" linewidth="1" usefillcolor="0" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffcc" font="Liberation Serif,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" role="703" text="«include»" pretext="" posttext="" />
+                <linepath layout="Direct">
+                  <startpoint startx="450.0" starty="414.5" />
+                  <endpoint endx="620.0" endy="414.5" />
+                </linepath>
+              </assocwidget>
+            </associations>
+          </diagram>
+        </diagrams>
+      </xmi:Extension>
+      <packagedElement xmi:type="uml:Actor" xmi:id="u0800010" name="Employee" />
+      <packagedElement xmi:type="uml:Actor" xmi:id="u0800011" name="HR Officer" />
+      <packagedElement xmi:type="uml:UseCase" xmi:id="u0800014" name="Update contact details" />
+      <packagedElement xmi:type="uml:Association" xmi:id="u0800016" name="">
+        <ownedEnd xmi:type="uml:AssociationEnd" xmi:id="u0800017" name="" type="u0800010" aggregation="none" isNavigable="true" changeability="changeable" />
+        <ownedEnd xmi:type="uml:AssociationEnd" xmi:id="u0800018" name="" type="u0800014" aggregation="none" isNavigable="true" changeability="changeable" />
+      </packagedElement>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="u0800020" name="Submit qualifications" />
+      <packagedElement xmi:type="uml:Association" xmi:id="u0800022" name="">
+        <ownedEnd xmi:type="uml:AssociationEnd" xmi:id="u0800023" name="" type="u0800010" aggregation="none" isNavigable="true" changeability="changeable" />
+        <ownedEnd xmi:type="uml:AssociationEnd" xmi:id="u0800024" name="" type="u0800020" aggregation="none" isNavigable="true" changeability="changeable" />
+      </packagedElement>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="u0800026" name="Submit leave records" />
+      <packagedElement xmi:type="uml:Association" xmi:id="u0800028" name="">
+        <ownedEnd xmi:type="uml:AssociationEnd" xmi:id="u0800029" name="" type="u0800010" aggregation="none" isNavigable="true" changeability="changeable" />
+        <ownedEnd xmi:type="uml:AssociationEnd" xmi:id="u0800030" name="" type="u0800026" aggregation="none" isNavigable="true" changeability="changeable" />
+      </packagedElement>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="u0800032" name="View payslip" />
+      <packagedElement xmi:type="uml:Association" xmi:id="u0800034" name="">
+        <ownedEnd xmi:type="uml:AssociationEnd" xmi:id="u0800035" name="" type="u0800010" aggregation="none" isNavigable="true" changeability="changeable" />
+        <ownedEnd xmi:type="uml:AssociationEnd" xmi:id="u0800036" name="" type="u0800032" aggregation="none" isNavigable="true" changeability="changeable" />
+      </packagedElement>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="u0800038" name="Request employee loan" />
+      <packagedElement xmi:type="uml:Association" xmi:id="u0800040" name="">
+        <ownedEnd xmi:type="uml:AssociationEnd" xmi:id="u0800041" name="" type="u0800010" aggregation="none" isNavigable="true" changeability="changeable" />
+        <ownedEnd xmi:type="uml:AssociationEnd" xmi:id="u0800042" name="" type="u0800038" aggregation="none" isNavigable="true" changeability="changeable" />
+      </packagedElement>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="u0800044" name="Verify experience" />
+      <packagedElement xmi:type="uml:Association" xmi:id="u0800046" name="">
+        <ownedEnd xmi:type="uml:AssociationEnd" xmi:id="u0800047" name="" type="u0800011" aggregation="none" isNavigable="true" changeability="changeable" />
+        <ownedEnd xmi:type="uml:AssociationEnd" xmi:id="u0800048" name="" type="u0800044" aggregation="none" isNavigable="true" changeability="changeable" />
+      </packagedElement>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="u0800050" name="Review personnel file" />
+      <packagedElement xmi:type="uml:Association" xmi:id="u0800052" name="">
+        <ownedEnd xmi:type="uml:AssociationEnd" xmi:id="u0800053" name="" type="u0800011" aggregation="none" isNavigable="true" changeability="changeable" />
+        <ownedEnd xmi:type="uml:AssociationEnd" xmi:id="u0800054" name="" type="u0800050" aggregation="none" isNavigable="true" changeability="changeable" />
+      </packagedElement>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="u0800056" name="Calculate payroll" />
+      <packagedElement xmi:type="uml:Association" xmi:id="u0800058" name="">
+        <ownedEnd xmi:type="uml:AssociationEnd" xmi:id="u0800059" name="" type="u0800011" aggregation="none" isNavigable="true" changeability="changeable" />
+        <ownedEnd xmi:type="uml:AssociationEnd" xmi:id="u0800060" name="" type="u0800056" aggregation="none" isNavigable="true" changeability="changeable" />
+      </packagedElement>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="u0800062" name="Calculate loss of pay" />
+      <packagedElement xmi:type="uml:Association" xmi:id="u0800064" name="">
+        <ownedEnd xmi:type="uml:AssociationEnd" xmi:id="u0800065" name="" type="u0800011" aggregation="none" isNavigable="true" changeability="changeable" />
+        <ownedEnd xmi:type="uml:AssociationEnd" xmi:id="u0800066" name="" type="u0800062" aggregation="none" isNavigable="true" changeability="changeable" />
+      </packagedElement>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="u0800068" name="Calculate loan interest" />
+      <packagedElement xmi:type="uml:Association" xmi:id="u0800070" name="">
+        <ownedEnd xmi:type="uml:AssociationEnd" xmi:id="u0800071" name="" type="u0800011" aggregation="none" isNavigable="true" changeability="changeable" />
+        <ownedEnd xmi:type="uml:AssociationEnd" xmi:id="u0800072" name="" type="u0800068" aggregation="none" isNavigable="true" changeability="changeable" />
+      </packagedElement>
+      <packagedElement xmi:type="uml:Dependency" xmi:id="u0800074" name="" client="u0800056" supplier="u0800062" stereotype="st_include" />
+      <packagedElement xmi:type="uml:Dependency" xmi:id="u0800078" name="" client="u0800038" supplier="u0800068" stereotype="st_include" />
+    </packagedElement>
+    <packagedElement xmi:type="uml:Model" xmi:id="Component_View" name="Component View" stereotype="folder">
+      <packagedElement xmi:type="uml:Component" xmi:id="u0800342" name="Employee Self-Service" />
+      <packagedElement xmi:type="uml:Component" xmi:id="u0800343" name="Payroll Processor" />
+      <packagedElement xmi:type="uml:Component" xmi:id="u0800344" name="Attendance and Leave" />
+      <packagedElement xmi:type="uml:Component" xmi:id="u0800345" name="Personnel Repository" />
+      <packagedElement xmi:type="uml:Component" xmi:id="u0800346" name="Tax and Loan Rules" />
+      <xmi:Extension extender="umbrello">
+        <diagrams resolution="96">
+          <diagram xmi.id="u0800347" name="07 - Component Diagram" type="7" isopen="0" zoom="100" documentation="Software dependencies point to the suppliers." showattribassocs="0" canvaswidth="1000" canvasheight="490" backgroundcolor="#ffffff" usebackgroundcolor="1" textcolor="#191212" linecolor="#990033" linewidth="1" fillcolor="#ffffcc" usefillcolor="1" font="Liberation Serif,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" showgrid="0" snapgrid="0" snapcsgrid="0" snapx="25" snapy="25" showatts="1" showattsig="1" showops="1" showopsig="1" showscope="1" showpackage="0" showstereotype="1" autoincrementsequence="0">
+            <widgets>
+              <componentwidget xmi.id="u0800342" localid="u0800348" x="397" y="25" width="205" height="62" isinstance="0" showstereotype="1" textcolor="#191212" linecolor="#990033" linewidth="1" usefillcolor="1" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffcc" font="Liberation Serif,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="0" />
+              <componentwidget xmi.id="u0800343" localid="u0800349" x="397" y="123" width="205" height="70" isinstance="0" showstereotype="1" textcolor="#191212" linecolor="#990033" linewidth="1" usefillcolor="1" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffcc" font="Liberation Serif,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="0" />
+              <componentwidget xmi.id="u0800344" localid="u0800350" x="45" y="300" width="218" height="70" isinstance="0" showstereotype="1" textcolor="#191212" linecolor="#990033" linewidth="1" usefillcolor="1" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffcc" font="Liberation Serif,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="0" />
+              <componentwidget xmi.id="u0800345" localid="u0800351" x="391" y="300" width="218" height="70" isinstance="0" showstereotype="1" textcolor="#191212" linecolor="#990033" linewidth="1" usefillcolor="1" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffcc" font="Liberation Serif,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="0" />
+              <componentwidget xmi.id="u0800346" localid="u0800352" x="737" y="300" width="218" height="70" isinstance="0" showstereotype="1" textcolor="#191212" linecolor="#990033" linewidth="1" usefillcolor="1" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffcc" font="Liberation Serif,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="0" />
+            </widgets>
+            <messages />
+            <associations>
+              <assocwidget xmi.id="u0800353" localid="u0800354" type="502" seqnum="" widgetaid="u0800342" widgetbid="u0800343" indexa="0" indexb="0" totalcounta="0" totalcountb="0" linecolor="#990033" linewidth="1" textcolor="#191212" usefillcolor="0" font="Liberation Serif,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1">
+                <linepath layout="Direct">
+                  <startpoint startx="499.5" starty="87.0" />
+                  <endpoint endx="499.5" endy="123.0" />
+                </linepath>
+              </assocwidget>
+              <assocwidget xmi.id="u0800355" localid="u0800356" type="502" seqnum="" widgetaid="u0800343" widgetbid="u0800344" indexa="0" indexb="0" totalcounta="0" totalcountb="0" linecolor="#990033" linewidth="1" textcolor="#191212" usefillcolor="0" font="Liberation Serif,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1">
+                <linepath layout="Direct">
+                  <startpoint startx="431.18" starty="193.0" />
+                  <endpoint endx="222.32" endy="300.0" />
+                </linepath>
+              </assocwidget>
+              <assocwidget xmi.id="u0800357" localid="u0800358" type="502" seqnum="" widgetaid="u0800343" widgetbid="u0800345" indexa="0" indexb="0" totalcounta="0" totalcountb="0" linecolor="#990033" linewidth="1" textcolor="#191212" usefillcolor="0" font="Liberation Serif,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1">
+                <linepath layout="Direct">
+                  <startpoint startx="499.6" starty="193.0" />
+                  <endpoint endx="499.9" endy="300.0" />
+                </linepath>
+              </assocwidget>
+              <assocwidget xmi.id="u0800359" localid="u0800360" type="502" seqnum="" widgetaid="u0800343" widgetbid="u0800346" indexa="0" indexb="0" totalcounta="0" totalcountb="0" linecolor="#990033" linewidth="1" textcolor="#191212" usefillcolor="0" font="Liberation Serif,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1">
+                <linepath layout="Direct">
+                  <startpoint startx="568.02" starty="193.0" />
+                  <endpoint endx="777.48" endy="300.0" />
+                </linepath>
+              </assocwidget>
+            </associations>
+          </diagram>
+        </diagrams>
+      </xmi:Extension>
+      <packagedElement xmi:type="uml:Dependency" xmi:id="u0800353" name="" client="u0800342" supplier="u0800343" />
+      <packagedElement xmi:type="uml:Dependency" xmi:id="u0800355" name="" client="u0800343" supplier="u0800344" />
+      <packagedElement xmi:type="uml:Dependency" xmi:id="u0800357" name="" client="u0800343" supplier="u0800345" />
+      <packagedElement xmi:type="uml:Dependency" xmi:id="u0800359" name="" client="u0800343" supplier="u0800346" />
+    </packagedElement>
+    <packagedElement xmi:type="uml:Model" xmi:id="Deployment_View" name="Deployment View" stereotype="folder">
+      <xmi:Extension extender="umbrello">
+        <diagrams resolution="96">
+          <diagram xmi.id="u0800361" name="08 - Deployment Diagram" type="8" isopen="0" zoom="100" documentation="Components inside nodes illustrate software placement." showattribassocs="0" canvaswidth="1080" canvasheight="560" backgroundcolor="#ffffff" usebackgroundcolor="1" textcolor="#191212" linecolor="#990033" linewidth="1" fillcolor="#ffffcc" usefillcolor="1" font="Liberation Serif,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" showgrid="0" snapgrid="0" snapcsgrid="0" snapx="25" snapy="25" showatts="1" showattsig="1" showops="1" showopsig="1" showscope="1" showpackage="0" showstereotype="1" autoincrementsequence="0">
+            <widgets>
+              <nodewidget xmi.id="u0800362" localid="u0800366" x="76" y="65" width="235" height="168" isinstance="0" showstereotype="1" textcolor="#191212" linecolor="#990033" linewidth="1" usefillcolor="1" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffcc" font="Liberation Serif,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="0" />
+              <nodewidget xmi.id="u0800363" localid="u0800367" x="422" y="65" width="235" height="168" isinstance="0" showstereotype="1" textcolor="#191212" linecolor="#990033" linewidth="1" usefillcolor="1" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffcc" font="Liberation Serif,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="0" />
+              <nodewidget xmi.id="u0800364" localid="u0800368" x="207" y="330" width="248" height="168" isinstance="0" showstereotype="1" textcolor="#191212" linecolor="#990033" linewidth="1" usefillcolor="1" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffcc" font="Liberation Serif,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="0" />
+              <nodewidget xmi.id="u0800365" localid="u0800369" x="659" y="330" width="248" height="168" isinstance="0" showstereotype="1" textcolor="#191212" linecolor="#990033" linewidth="1" usefillcolor="1" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffcc" font="Liberation Serif,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="0" />
+              <componentwidget xmi.id="u0800342" localid="u0800370" x="94.0" y="175.0" width="170.0" height="30" isinstance="0" showstereotype="1" textcolor="#191212" linecolor="#990033" linewidth="1" usefillcolor="1" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffcc" font="Liberation Serif,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="0" />
+              <componentwidget xmi.id="u0800343" localid="u0800371" x="440.0" y="175.0" width="170.0" height="30" isinstance="0" showstereotype="1" textcolor="#191212" linecolor="#990033" linewidth="1" usefillcolor="1" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffcc" font="Liberation Serif,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="0" />
+              <componentwidget xmi.id="u0800345" localid="u0800372" x="225.0" y="440.0" width="183.0" height="30" isinstance="0" showstereotype="1" textcolor="#191212" linecolor="#990033" linewidth="1" usefillcolor="1" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffcc" font="Liberation Serif,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="0" />
+            </widgets>
+            <messages />
+            <associations>
+              <assocwidget xmi.id="u0800373" localid="u0800376" type="503" seqnum="" widgetaid="u0800362" widgetbid="u0800363" indexa="0" indexb="0" totalcounta="0" totalcountb="0" linecolor="#990033" linewidth="1" textcolor="#191212" usefillcolor="0" font="Liberation Serif,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1">
+                <floatingtext xmi.id="u0800377" localid="u0800378" x="320" y="127" width="40" height="19" isinstance="0" showstereotype="1" textcolor="#191212" linecolor="#990033" linewidth="1" usefillcolor="0" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffcc" font="Liberation Serif,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" role="703" text="HTTPS" pretext="" posttext="" />
+                <linepath layout="Direct">
+                  <startpoint startx="311.0" starty="149.0" />
+                  <endpoint endx="422.0" endy="149.0" />
+                </linepath>
+              </assocwidget>
+              <assocwidget xmi.id="u0800379" localid="u0800382" type="503" seqnum="" widgetaid="u0800363" widgetbid="u0800364" indexa="0" indexb="0" totalcounta="0" totalcountb="0" linecolor="#990033" linewidth="1" textcolor="#191212" usefillcolor="0" font="Liberation Serif,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1">
+                <floatingtext xmi.id="u0800383" localid="u0800384" x="348" y="266" width="56" height="19" isinstance="0" showstereotype="1" textcolor="#191212" linecolor="#990033" linewidth="1" usefillcolor="0" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffcc" font="Liberation Serif,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" role="703" text="SQL/TLS" pretext="" posttext="" />
+                <linepath layout="Direct">
+                  <startpoint startx="473.41" starty="233.0" />
+                  <endpoint endx="397.09" endy="330.0" />
+                </linepath>
+              </assocwidget>
+              <assocwidget xmi.id="u0800385" localid="u0800388" type="503" seqnum="" widgetaid="u0800363" widgetbid="u0800365" indexa="0" indexb="0" totalcounta="0" totalcountb="0" linecolor="#990033" linewidth="1" textcolor="#191212" usefillcolor="0" font="Liberation Serif,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1">
+                <floatingtext xmi.id="u0800389" localid="u0800390" x="665" y="266" width="72" height="19" isinstance="0" showstereotype="1" textcolor="#191212" linecolor="#990033" linewidth="1" usefillcolor="0" usesdiagramfillcolor="0" usesdiagramusefillcolor="0" fillcolor="#ffffcc" font="Liberation Serif,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0" autoresize="1" role="703" text="HTTPS API" pretext="" posttext="" />
+                <linepath layout="Direct">
+                  <startpoint startx="616.68" starty="233.0" />
+                  <endpoint endx="705.82" endy="330.0" />
+                </linepath>
+              </assocwidget>
+            </associations>
+          </diagram>
+        </diagrams>
+      </xmi:Extension>
+      <packagedElement xmi:type="uml:Node" xmi:id="u0800362" name="Employee Device" />
+      <packagedElement xmi:type="uml:Node" xmi:id="u0800363" name="Personnel App Server" />
+      <packagedElement xmi:type="uml:Node" xmi:id="u0800364" name="HR Database" />
+      <packagedElement xmi:type="uml:Node" xmi:id="u0800365" name="Attendance Server" />
+      <packagedElement xmi:type="uml:Association" xmi:id="u0800373" name="HTTPS">
+        <ownedEnd xmi:type="uml:AssociationEnd" xmi:id="u0800374" name="" type="u0800362" aggregation="none" isNavigable="true" changeability="changeable" />
+        <ownedEnd xmi:type="uml:AssociationEnd" xmi:id="u0800375" name="" type="u0800363" aggregation="none" isNavigable="true" changeability="changeable" />
+      </packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="u0800379" name="SQL/TLS">
+        <ownedEnd xmi:type="uml:AssociationEnd" xmi:id="u0800380" name="" type="u0800363" aggregation="none" isNavigable="true" changeability="changeable" />
+        <ownedEnd xmi:type="uml:AssociationEnd" xmi:id="u0800381" name="" type="u0800364" aggregation="none" isNavigable="true" changeability="changeable" />
+      </packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="u0800385" name="HTTPS API">
+        <ownedEnd xmi:type="uml:AssociationEnd" xmi:id="u0800386" name="" type="u0800363" aggregation="none" isNavigable="true" changeability="changeable" />
+        <ownedEnd xmi:type="uml:AssociationEnd" xmi:id="u0800387" name="" type="u0800365" aggregation="none" isNavigable="true" changeability="changeable" />
+      </packagedElement>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Model" xmi:id="Entity_Relationship_Model" name="Entity Relationship Model" stereotype="folder" />
+  </uml:Model>
+  <xmi:Extension extender="umbrello">
+    <docsettings viewid="u0800005" uniqueid="u0800005" documentation="Software Personnel Management System" />
+    <listview>
+      <listitem id="Views" type="800" open="1">
+        <listitem id="Logical_View" type="801" open="1">
+          <listitem id="u0800124" type="807" label="02 - Class Diagram" open="0" />
+          <listitem id="u0800165" type="809" label="03 - Activity Diagram" open="0" />
+          <listitem id="u0800225" type="810" label="04 - Sequence Diagram" open="0" />
+          <listitem id="u0800267" type="806" label="05 - Communication Diagram" open="0" />
+          <listitem id="u0800297" type="808" label="06 - Statechart Diagram" open="0" />
+          <listitem id="u0800391" type="807" label="09 - Package Diagram" open="0" />
+        </listitem>
+        <listitem id="Use_Case_View" type="802" open="1">
+          <listitem id="u0800005" type="805" label="01 - Use Case Diagram" open="0" />
+        </listitem>
+        <listitem id="Component_View" type="821" open="1">
+          <listitem id="u0800347" type="819" label="07 - Component Diagram" open="0" />
+        </listitem>
+        <listitem id="Deployment_View" type="827" open="1">
+          <listitem id="u0800361" type="825" label="08 - Deployment Diagram" open="0" />
+        </listitem>
+        <listitem id="Entity_Relationship_Model" type="836" open="1" />
+      </listitem>
+    </listview>
+  </xmi:Extension>
+</xmi:XMI>
